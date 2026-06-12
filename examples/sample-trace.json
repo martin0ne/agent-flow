@@ -1,0 +1,27 @@
+[
+ {
+  "step": 1,
+  "thought": "Start by listing the corpus files to see what's available.",
+  "action": "list_files",
+  "args": {},
+  "observation": "delegation-matrix.md\ninvoicing-policy.md\nonboarding-guide.md"
+ },
+ {
+  "step": 2,
+  "thought": "Need to find invoice approval process and signoff threshold for 60k PLN. Start with invoicing-policy.md and delegation-matrix.md.",
+  "action": "search_docs",
+  "args": {
+   "query": "invoice approval 60000 PLN signoff",
+   "k": 5
+  },
+  "observation": "[score=3.315] invoicing-policy.md:17-29\n## Approval\n\nApproval authority depends on the gross invoice amount:\n\n- Up to 5,000 PLN: the requesting team's **team lead** approves.\n- Above 5,000 PLN: approval moves up according to the delegation matrix\n  (see delegation-matrix.md). No single person may both register and\n  approve the same invoice (segregation of duties).\n\nApproved invoices enter the payment run. Payment runs execute twice a week\n(Tuesday, Friday). Urgent same-day payments require a written justification\nattached to the invoice record.\n\n[score=2.472] delegation-matrix.md:3-10\n## Financial approvals (gross amounts)\n\n| Range | Approver | Backup approver |\n|---|---|---|\n| up to 5,000 PLN | Team lead | Department head |\n| 5,000 – 50,000 PLN | **CFO** | Deputy CFO |\n| above 50,000 PLN | CFO **and** one Board member (joint sign-off) | — |\n\n[score=1.907] invoicing-policy.md:30-33\n## Records\n\nInvoice records, approval history and payment confirmations are retained\nfor 5 years, as required for accounting audits.\n\n[score=1.869] invoicing-policy.md:11-16\n## Verification\n\nEach registered invoice is matched against its purchase order and the goods\nreceipt (three-way match). Discrepancies above 2% of the invoice value are\nescalated to the requesting department before any approval can happen.\n\n[score=1.278] delegation-matrix.md:11-18\n## Rules\n\n1. Approval limits apply to the gross (VAT-inclusive) amount.\n2. A backup approver may act only when the primary approver is absent for\n   more than 2 business days, and the absence is recorded in the HR system.\n3. Joint sign-offs (above 50,000 PLN) must be completed within the same\n   payment cycle; a partial sign-off does not authorize payment.\n4. Delegation changes require a written annex to this matrix, signed by the CFO."
+ },
+ {
+  "step": 3,
+  "thought": "I have enough info: process from invoicing-policy.md plus delegation matrix. 60k PLN is above 50k, so CFO + Board member joint sign-off. Also note segregation of duties and three-way match.",
+  "action": "finish",
+  "args": {
+   "report": "# Invoice Approval Process & 60,000 PLN Sign-off\n\n## Process\n\n1. **Verification (three-way match).** Each registered invoice is matched against its purchase order and goods receipt. Discrepancies above 2% of invoice value are escalated to the requesting department before any approval can proceed (invoicing-policy.md:11-16).\n2. **Approval by gross amount.** Approval authority is tiered by the gross (VAT-inclusive) invoice value (invoicing-policy.md:17-29; delegation-matrix.md:11-18):\n   - Up to 5,000 PLN — team lead of the requesting team (backup: department head).\n   - 5,000–50,000 PLN — CFO (backup: Deputy CFO).\n   - Above 50,000 PLN — CFO **and** one Board member, joint sign-off (no backup) (delegation-matrix.md:3-10).\n3. **Segregation of duties.** No single person may both register and approve the same invoice (invoicing-policy.md:17-29).\n4. **Backup approvers** may act only when the primary approver is absent for more than 2 business days, with the absence recorded in HR (delegation-matrix.md:11-18).\n5. **Payment run.** Approved invoices enter the payment run, executed twice weekly (Tuesday, Friday). Same-day urgent payments require written justification attached to the invoice record (invoicing-policy.md:17-29).\n6. **Records.** Invoice records, approval history and payment confirmations are retained for 5 years for accounting audits (invoicing-policy.md:30-33).\n\n## Who signs off a 60,000 PLN invoice\n\n60,000 PLN gross falls in the **above 50,000 PLN** band, so it requires a **joint sign-off by the CFO and one Board member** (delegation-matrix.md:3-10). Per the rules, the joint sign-off must be completed within the same payment cycle — a partial sign-off does not authorize payment — and there is no backup approver for this band (delegation-matrix.md:11-18). The verification and segregation-of-duties rules above still apply (invoicing-policy.md:11-16; invoicing-policy.md:17-29).\n\n## Sources\n\n- invoicing-policy.md:11-16\n- invoicing-policy.md:17-29\n- invoicing-policy.md:30-33\n- delegation-matrix.md:3-10\n- delegation-matrix.md:11-18\n"
+  }
+ }
+]
