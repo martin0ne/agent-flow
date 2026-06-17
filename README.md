@@ -34,7 +34,7 @@ python3 agent.py \
   --out report.md --verbose
 ```
 
-Real output of exactly this command: [`examples/sample-report.md`](examples/sample-report.md) (and the full step trace in [`examples/sample-trace.json`](examples/sample-trace.json)). The agent listed the corpus, ran one search, and wrote a report citing the two policy files — including the joint CFO + Board sign-off rule it had to combine from both.
+Real output of exactly this command: [`examples/sample-report.md`](examples/sample-report.md) (and the full step trace in [`examples/sample-trace.json`](examples/sample-trace.json)). The agent listed the corpus, ran one search, and wrote a report citing both policy files — combining the approval *path* (from `invoicing-policy.md`) with the *threshold tiers* (from `delegation-matrix.md`) to answer who signs off a 60,000 PLN invoice.
 
 ### Human-in-the-loop
 
